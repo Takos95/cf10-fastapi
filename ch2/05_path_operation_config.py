@@ -1,8 +1,14 @@
 """ Path Operation Configuration """
 
 from fastapi import FastAPI, status
+from pydantic import BaseModel
+from sentry_sdk.envelope import Item
 
 app = FastAPI()
+
+class Item(BaseModel):
+    name:str
+    price:float
 
 @app.post(
     "/items/",
@@ -16,5 +22,5 @@ app = FastAPI()
         402:{"description": "Validation Error"}
     }
 )
-async def create_item():
-    return {"id":1}
+async def create_item(item:Item):
+    return {"id":1, **item.model_dump()}

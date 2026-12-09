@@ -63,3 +63,4 @@ with Session(engine) as session:
 
     laptop = session.scalar(select(Product).where(Product.name == "Lenovo"))
     print(f"Category: {laptop.category.name}")
+

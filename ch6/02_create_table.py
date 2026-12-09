@@ -1,5 +1,5 @@
 """ Create table using SQLAlchemy """
-import datetime
+
 import os
 from datetime import datetime
 from decimal import Decimal
